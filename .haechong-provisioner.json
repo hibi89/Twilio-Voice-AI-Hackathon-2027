@@ -1,0 +1,12 @@
+{
+  "policy_branch": "kmong-productization",
+  "policy_repo": "hibi89/hackathon-command-center-2026",
+  "policy_sha": "bfaca790ff010255bb4feb9eb7aaa67e02788214",
+  "product_implementation": "NOT_STARTED",
+  "product_verification": "UNASSESSED",
+  "project": "AX Hackathons 2027",
+  "repository": "hibi89/Twilio-Voice-AI-Hackathon-2027",
+  "request_id": "ax-web-voice-hackathons-20261220",
+  "schema_version": 1,
+  "visibility": "public"
+}
