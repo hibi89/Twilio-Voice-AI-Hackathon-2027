@@ -1,0 +1,71 @@
+{
+  "schema": "on-ai.example/0.1",
+  "caseId": "DEMO-100",
+  "synthetic": true,
+  "quantity": 100,
+  "unitPrice": 10000,
+  "currency": "KRW",
+  "unitIds": "Inclusive integer ranges in one shared namespace. A keeps overlapping units.",
+  "v1": {
+    "A": [
+      1,
+      60
+    ],
+    "B": [
+      37,
+      76
+    ]
+  },
+  "alternatives": [
+    {
+      "id": "voice-only",
+      "C": null,
+      "expectedDistinct": 76
+    },
+    {
+      "id": "overlap",
+      "C": [
+        73,
+        96
+      ],
+      "expectedDistinct": 96
+    },
+    {
+      "id": "replacement",
+      "C": [
+        77,
+        100
+      ],
+      "expectedDistinct": 100
+    }
+  ],
+  "v2": {
+    "A": [
+      1,
+      60
+    ],
+    "B": [
+      61,
+      76
+    ],
+    "C": [
+      77,
+      100
+    ]
+  },
+  "expected": {
+    "v1Distinct": 76,
+    "v1Claimed": 100,
+    "v1CanExecute": false,
+    "v2Amounts": {
+      "A": 600000,
+      "B": 160000,
+      "C": 240000
+    },
+    "v2Needs": [
+      "fresh_approval",
+      "independent_inspection"
+    ],
+    "maxSuccessfulEffectsPerOrder": 1
+  }
+}

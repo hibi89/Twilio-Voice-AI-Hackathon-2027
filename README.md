@@ -1,4 +1,14 @@
-# 전화로 방문 일정을 조율하는 AI 비서
+# Twilio · 통화 중 정정이 오래된 승인을 만났을 때
+
+Interrupt a live call, correct a claim, and see exactly which version was saved.
+
+**[현재 설계도 · Working design](docs/BLUEPRINT.md)** · [공통 시험 예제](docs/case-100.json)
+
+2026-12-21 · 설계 단계. 첫 시연 후보와 전환 기준을 문서화했습니다. 최종 출품작은 실험 후 결정합니다.
+
+---
+
+## 초기 비교 후보 · 전화로 방문 일정을 조율하는 AI 비서
 
 [Twilio Voice AI Hackathon](https://twilio.devpost.com/) · Track 1 · 개념 초안 · 구현 및 최종 검수 전
 
