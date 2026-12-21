@@ -7,6 +7,39 @@ import {WebSocket} from 'ws'
 import {gateway} from './server.mjs'
 import {session} from './dialog.mjs'
 const prompt=voicePrompt=>({type:'prompt',voicePrompt,last:true})
+test('conflicts, stop phrases and questions clear earlier proposals',async()=>{
+ const c=session(()=>{throw Error('offline')})
+ await c.receive({type:'setup'})
+ for(const t of ['Please pause this whole shipment.','same boxes and new ones','why?','no','x'.repeat(205)]){
+  await c.receive(prompt('new'))
+  await c.receive(prompt(t))
+  await c.receive(prompt('yes'))
+  assert.equal(c.receipt(),null)
+ }
+})
+test('reconnection does not inherit a stale confirmation and commits only one follow-up',async()=>{
+ const original=session()
+ await original.receive({type:'setup'})
+ await original.receive(prompt('new'))
+ assert.equal(original.close(),'UNCONFIRMED')
+ const c=session()
+ await c.receive({type:'setup'})
+ await c.receive(prompt('yes'))
+ assert.equal(c.receipt(),null)
+ await c.receive(prompt('They are replacements from the previous delivery.'))
+ await c.receive(prompt('yes please'))
+ await c.receive(prompt('new'))
+ await c.receive(prompt('yes'))
+ assert.deepEqual(c.receipt(),{demo:true,reason:'SAME',status:'HELD',count:76,action:'RECONCILE_OVERLAP'})
+})
+test('never count a new shipment before a serial list arrives',async()=>{
+ const c=session()
+ await c.receive({type:'setup'})
+ await c.receive(prompt('It is a new shipment.'))
+ await c.receive(prompt('confirm'))
+ assert.equal(c.receipt().action,'REQUEST_SERIALS')
+ assert.equal(c.receipt().count,76)
+})
 test('interrupt cancels a slow interpretation',async()=>{
  let release
  const c=session(()=>new Promise(r=>release=r))

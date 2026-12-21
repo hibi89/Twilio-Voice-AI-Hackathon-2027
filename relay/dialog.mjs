@@ -5,12 +5,13 @@ export function session(classify){
  const clear=()=>{epoch++;proposal=null;abort?.abort();busy=false}
  return {
   status:()=>committed?'HELD':proposal||busy?'PENDING':'OPEN',
+  receipt:()=>committed?{demo:true,reason:committed,status:'HELD',count:76,action:committed==='NEW'?'REQUEST_SERIALS':'RECONCILE_OVERLAP'}:null,
   close(){const unfinished=!!proposal||busy;clear();live=false;return committed|| (unfinished?'UNCONFIRMED':'NO_CHANGE')},
   async receive(m){
    if(m.type==='setup'&&!live){live=true;return null}
    if(!live)return null
    if(m.type==='interrupt'){clear();return null}
-   if(m.type!=='prompt'||!m.last||typeof m.voicePrompt!=='string')return null
+   if(m.type!=='prompt'||m.last!==true||typeof m.voicePrompt!=='string')return null
    const t=m.voicePrompt.trim().toLowerCase().replace(/[.!?]+$/,'')
    const previous=proposal
    clear()
@@ -20,8 +21,13 @@ export function session(classify){
     committed=previous
     return say('Hold recorded for this call. '+(previous==='SAME'?'We still have 76 distinct boxes.':'We need the new serial numbers before counting more.')+' No payment was made.')
    }
-   if(/^(hold|stop|pause|cancel|wait|never mind)$/.test(t))return say('I cleared the last suggestion. Please tell me what changed.')
+   if(/\b(hold|stop|pause|cancel|wait|never mind|not sure|unsure|uncertain)\b/.test(t))return say('I cleared the last suggestion. Please tell me what changed.')
+   if(/\b(how many|why|which boxes|what happened)\b/.test(t))return say('Boxes 37 through 60 appear on both sheets. That leaves 76 distinct boxes. Are the other 24 new, or already counted?')
+   if(/\b(same|already counted)\b/.test(t)&&/\b(new|extra|additional)\b/.test(t))return say('I heard two possibilities. Please say only same boxes, or new shipment.')
    let label=/^(same|same boxes|the same boxes)$/.test(t)?'SAME':/^(new|new shipment|new boxes)$/.test(t)?'NEW':null
+   if(/^(they are |these are |it is |it's )?(the same (boxes|units)|already counted|replacements from the previous delivery)$/.test(t))label='SAME'
+   if(/^(they are |these are |it is |it's )?(a new shipment|extra boxes|additional boxes|a second truck carrying extra boxes)$/.test(t))label='NEW'
+   if(t.length>200)return say('Could you shorten that to same boxes, or new shipment?')
    if(!label&&classify){
     const n=epoch
     busy=true;abort=new AbortController()
