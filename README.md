@@ -39,3 +39,23 @@ flowchart TD
 - 심사위원의 실제 통화 경로와 체험 계정의 국가·기간 제한을 어떻게 검증할까?
 
 전화 연결과 예약 처리 로직은 분리할 계획이다. 원음 저장 없이 가상 데이터로 시연한다. [대회 규정](https://twilio.devpost.com/rules)
+
+## SOVIA 연동 설계 · 2026-12-24
+
+**Twilio의 역할** — 통화 중 “24개가 더 있다”는 말을 “이미 센 상자다”로 정정하면 최종 확인한 내용과 버전만 기록한다. 독립 시연에서는 수량이 76개로 유지돼야 한다. 통화만으로 지급을 승인할 수 없다.
+
+**공통 기반**은 Cognizant의 출처 대조와 Arbitrum의 승인 버전 확인이다. Twilio는 현장 확인이 필요할 때만 연결한다. 전화 연결이 없어도 자료로 확인된 건은 진행하고, 확인이 필요한 건은 보류한다.
+
+### 구매 100개로 보는 연결 순서
+
+| 단계 | 프로젝트 | 판단과 다음 단계 |
+|---|---|---|
+| 1 | [Cognizant](https://github.com/hibi89/Cognizant-Open-Agentic-Web-2027) | A 60개와 B 40개에서 24개가 겹친다. 확인된 수량은 76개다. |
+| 2 | [Twilio](https://github.com/hibi89/Twilio-Voice-AI-Hackathon-2027) | 담당자가 같은 상자라고 정정한다. 부족한 24개는 C에서 조달하는 안을 만든다. |
+| 3 | [Nebius · RuleLens](https://github.com/hibi89/Nebius-AI-Builder-2027) | 새 공급처 C에 적용할 조항을 찾아 필요한 검토와 근거를 제시한다. |
+| 4 | [Arbitrum](https://github.com/hibi89/Arbitrum-Robinhood-Buildathon-2027) | 총액은 100만 원이지만 A·B 각 60만·40만 원에서 A·B·C 각 60만·16만·24만 원으로 바뀐다. 이전 승인을 차단하고 다시 승인을 받는다. |
+| 5 | [MACHINE AGE · SOVIA](https://github.com/hibi89/Machine-Age-2027) | 검토 과정을 조율하고 승인된 최신 계획만 한 번 처리한다. |
+
+같은 주문 번호 아래 근거, 배분표, 규정 버전을 함께 추적한다. 승인 후 어느 하나라도 바뀌면 실행을 멈추고 다시 검토한다. [합성 구매 예제](https://github.com/hibi89/Cognizant-Open-Agentic-Web-2027/blob/main/docs/case-100.json)는 시연용이며 실제 지급은 없다.
+
+각 출품작은 다른 네 서비스 없이 자체 예제로 시연한다. 공통 예제와 기존 설계, 대회 기간에 새로 개발한 기능은 별도로 기록한다. 이 연동 계획은 구현 및 통합 검증 전이다.
