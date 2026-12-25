@@ -1,10 +1,20 @@
 # Twilio · 통화 중 정정이 오래된 승인을 만났을 때
 
+## 확정 구성 · 2026-12-25
+
+발신자가 새 물량이라고 말한 뒤 같은 상자라고 정정한다. 이전 질문에 뒤늦게 도착한 동의가 새 버전을 확정하지 못하게 한다.
+
+**검증 설계** — QE는 끼어들기, 지연 응답, 재연결 순서를 바꿔 시험한다. 음성 경로에 ORBIT과 별도 ML 분석을 추가하지 않는다.
+
+**다음 검증** — 실통화에서 질문 버전과 최종 확인을 대조한다. 연결이 끊겨도 확인된 수정 요청은 한 번만 저장해야 한다. 텍스트 연습은 별도 기록한다.
+
+[Design](docs/BLUEPRINT.md) · [Portfolio](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [ML protocol](https://github.com/hibi89/IL-LABS-SOVIA/blob/main/docs/ML-ANALYSIS.md)
+
 Interrupt a live call, correct a claim, and see exactly which version was saved.
 
 **[현재 설계도 · Working design](docs/BLUEPRINT.md)** · [공통 시험 예제](docs/case-100.json)
 
-2026-12-21 · 설계 단계. 첫 시연 후보와 전환 기준을 문서화했습니다. 최종 출품작은 실험 후 결정합니다.
+2026-12-21 · 설계 단계. 첫 시연 후보와 전환 기준을 문서화했습니다. 구성은 확정했고 출품 전 검증은 남아 있습니다.
 
 ---
 
