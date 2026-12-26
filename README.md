@@ -8,7 +8,7 @@
 
 **다음 검증** — 실통화에서 질문 버전과 최종 확인을 대조한다. 연결이 끊겨도 확인된 수정 요청은 한 번만 저장해야 한다. 텍스트 연습은 별도 기록한다.
 
-[Design](docs/BLUEPRINT.md) · [Portfolio](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [ML protocol](https://github.com/hibi89/IL-LABS-SOVIA/blob/main/docs/ML-ANALYSIS.md)
+[Design](docs/BLUEPRINT.md) · [Portfolio](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [Engine scope](https://github.com/hibi89/IL-LABS-SOVIA/blob/main/docs/ENGINE-SCOPE.md)
 
 Interrupt a live call, correct a claim, and see exactly which version was saved.
 
