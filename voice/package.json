@@ -1,0 +1,1 @@
+{"name":"call-correction-demo","type":"module","private":true,"license":"MIT","scripts":{"test":"node --test *.test.mjs","start":"node server.mjs"},"dependencies":{"twilio":"6.4.1","ws":"8.18.3"}}

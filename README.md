@@ -1,6 +1,8 @@
 # Twilio · 통화 중 정정이 오래된 승인을 만났을 때
 
-> [1월 이어서 개발 · Second Count](docs/JANUARY.md) · [실행 코드 브랜치](https://github.com/hibi89/Twilio-Voice-AI-Hackathon-2027/tree/work/january) · 첫 과제 **T1**. main에는 작업 지침만 있으며 제품 코드는 work/january에서 확인한다.
+**Second Count** · Node 24 · Open **voice/Second-Count.html** for the offline rehearsal. For automated tests run `cd voice`, `npm ci --ignore-scripts --no-audit --no-fund`, then `npm test`. [English setup](voice/README.md). Live calling has not been verified.
+
+> [1월 이어서 개발 · Second Count](docs/JANUARY.md) · [실행 코드 브랜치](https://github.com/hibi89/Twilio-Voice-AI-Hackathon-2027/tree/work/january) · 첫 과제 **T1**. 이 브랜치의 [voice 실행 안내](voice/README.md)를 함께 읽는다.
 
 > 2026-12-26 · 자체 ML 분석 엔진과 IL LABS Quality Engine(QE)은 설계·구현·검수·발표 범위에서 제외한다. 일반 회귀 시험과 대회 필수 기술은 유지한다.
 
