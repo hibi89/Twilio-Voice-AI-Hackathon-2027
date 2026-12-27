@@ -1,6 +1,19 @@
 # Second Count | Which question did you say yes to?
 [개발 브랜치](https://github.com/hibi89/Twilio-Voice-AI-Hackathon-2027/tree/work/january) · [Track 1 공식 규정](https://twilio.devpost.com/rules) · [ConversationRelay 설정](https://www.twilio.com/docs/voice/twiml/connect/conversationrelay) · [메시지 정의](https://www.twilio.com/docs/voice/conversationrelay/websocket-messages)
 
+## 2026년 12월 28일 진행 상황 · 크레딧 지급 대기
+
+Devpost에서 25달러 프로모 크레딧 신청 완료 화면을 확인했다. 코드 수신과 잔액 반영은 아직 확인하지 못했다. 안내상 처리 기간은 영업일 3일이며, [공식 규정](https://twilio.devpost.com/rules)에 따르면 12월 23일부터 1월 4일까지는 지급 업무가 중단된다. 지급일은 미정이다.
+
+체험 계정에서는 ConversationRelay를 사용할 수 없다. 추가 결제 없이 진행하기 위해 최종 제출을 보류하고, 그동안 [Count Once](https://github.com/hibi89/Cognizant-Open-Agentic-Web-2027/blob/work/january/docs/FINALS.md)를 먼저 마무리한다.
+
+### 재개 순서
+
+1. 지급 메일과 계정 잔액, ConversationRelay 사용 권한을 확인한다. 코드 만료와 번호 유지 비용은 별도로 확인한다.
+2. 심사 종료인 2027년 2월 17일 10시까지 추가 결제 없이 심사자가 전화할 수 있는지 확인한다. 비용이 불명확하면 회선을 연결하지 않는다.
+3. 실제 기기에서 정정 후 이전 답은 0건, 최신 문구는 1건, 반복 후에도 1건인지 확인한다. 동의를 받고 실제 통화 장면을 촬영해 로컬 리허설과 구분한다.
+4. 공개 소스·라이선스·실행 안내·심사용 번호·공개 영문 YouTube 영상을 점검한다. **제출 마감은 2027년 1월 26일 10시(한국 시간)**이다.
+
 ## 구현판 설계 · 2026년 12월 28일
 
 - **어떤 질문에 대한 답인가**　수량이 달라졌다는 주장과 같은 상자를 다시 읽었다는 주장을 서로 다른 검토 요청으로 취급한다. 끼어들면 이전 질문을 지운다. 단순한 Yes나 이전 번호는 현재 질문에 대한 확인으로 쓰지 않는다.
